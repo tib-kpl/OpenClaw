@@ -3,6 +3,7 @@ package com.openclaw.game;
 import android.content.Intent;
 import android.media.MediaPlayer;
 import android.net.Uri;
+import android.os.Bundle;
 import android.util.Log;
 
 import java.io.File;
@@ -29,6 +30,13 @@ public class OpenClawActivity extends SDLActivity {
     private static final Object sImportLock = new Object();
     private static Boolean sImportResult;
     private static String sImportDestination;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        // the game folder the player chose (StorageActivity), read by the native code
+        GameStorage.exportToNative(this);
+        super.onCreate(savedInstanceState);
+    }
 
     @Override
     protected String[] getLibraries() {
